@@ -1,0 +1,177 @@
+{
+  "domain": "sales",
+  "description": "Fictional retail sales demo data for building a sales performance dashboard.",
+  "business_definitions": {
+    "revenue": "Sum of sales_orders.net_amount. This is net sales after discount and before any tax/shipping not modeled here.",
+    "order_count": "Count of distinct sales_orders.order_id.",
+    "average_order_value": "Total net revenue divided by distinct order count.",
+    "units_sold": "Sum of sales_orders.quantity.",
+    "gross_sales": "Sum of quantity multiplied by unit_price before discount.",
+    "discount_amount": "Sum of discount_amount."
+  },
+  "tables": [
+    {
+      "name": "sales_orders",
+      "full_name_template": "{catalog}.{schema}.sales_orders",
+      "grain": "One row per order line",
+      "primary_key": [
+        "order_id",
+        "line_id"
+      ],
+      "foreign_keys": {
+        "customer_id": "sales_customers.customer_id",
+        "product_id": "sales_products.product_id"
+      },
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "STRING",
+          "description": "Unique order identifier",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "line_id",
+          "type": "INT",
+          "description": "Line number within the order",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "order_date",
+          "type": "DATE",
+          "description": "Date the order was placed",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "description": "Customer key",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "product_id",
+          "type": "STRING",
+          "description": "Product key",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "region",
+          "type": "STRING",
+          "description": "Sales region for the order",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "channel",
+          "type": "STRING",
+          "description": "Sales channel: Online, Retail, or Partner",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "quantity",
+          "type": "INT",
+          "description": "Units sold on the order line",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "unit_price",
+          "type": "DECIMAL(10,2)",
+          "description": "Price per unit before discount",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "discount_amount",
+          "type": "DECIMAL(10,2)",
+          "description": "Discount amount for the line",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "net_amount",
+          "type": "DECIMAL(12,2)",
+          "description": "Net sales amount after discount",
+          "sensitivity": "internal"
+        }
+      ]
+    },
+    {
+      "name": "sales_customers",
+      "full_name_template": "{catalog}.{schema}.sales_customers",
+      "grain": "One row per customer",
+      "primary_key": [
+        "customer_id"
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "description": "Customer key",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "customer_name",
+          "type": "STRING",
+          "description": "Fictional customer display name",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "segment",
+          "type": "STRING",
+          "description": "Customer segment: Consumer, Small Business, or Enterprise",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "country",
+          "type": "STRING",
+          "description": "Customer country",
+          "sensitivity": "internal"
+        }
+      ]
+    },
+    {
+      "name": "sales_products",
+      "full_name_template": "{catalog}.{schema}.sales_products",
+      "grain": "One row per product",
+      "primary_key": [
+        "product_id"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "STRING",
+          "description": "Product key"
+        },
+        {
+          "name": "product_name",
+          "type": "STRING",
+          "description": "Product display name"
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "description": "Product category"
+        }
+      ]
+    }
+  ],
+  "sample_values": {
+    "regions": [
+      "West",
+      "Central",
+      "East",
+      "South"
+    ],
+    "channels": [
+      "Online",
+      "Retail",
+      "Partner"
+    ],
+    "segments": [
+      "Consumer",
+      "Small Business",
+      "Enterprise"
+    ],
+    "categories": [
+      "Accessories",
+      "Electronics",
+      "Office"
+    ]
+  }
+}
